@@ -1,48 +1,74 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 
 <html>
-
 <head>
     <title>Register</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 
 <body>
 
-<h2>Customer Registration</h2>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<form action="register"
-      method="post">
+<div class="container">
 
-    Full Name:
-    <input type="text"
-           name="fullName">
+    <div class="card form-box">
 
-    <br><br>
+        <h2>Customer Registration</h2>
 
-    Email:
-    <input type="email"
-           name="email">
+        <p class="error">
+            ${error}
+        </p>
 
-    <br><br>
+        <form action="${pageContext.request.contextPath}/spring/register"
+              method="post">
 
-    Password:
-    <input type="password"
-           name="password">
+            <label>Full Name</label>
+            <input type="text"
+                   name="fullName"
+                   required>
 
-    <br><br>
+            <label>Email</label>
+            <input type="email"
+                   name="email"
+                   required>
 
-    Phone:
-    <input type="text"
-           name="phone">
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   required>
 
-    <br><br>
+            <label>Phone</label>
+            <input type="text"
+                   name="phone"
+                   required>
 
-    <button type="submit">
-        Register
-    </button>
+            <button class="btn"
+                    type="submit">
+                Register
+            </button>
 
-</form>
+        </form>
+
+        <br>
+
+        <a href="${pageContext.request.contextPath}/spring/login">
+            Already have an account? Login
+        </a>
+
+        <br><br>
+
+        <a href="${pageContext.request.contextPath}/">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
 
 </body>
-
 </html>

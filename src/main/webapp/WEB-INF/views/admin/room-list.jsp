@@ -4,66 +4,72 @@
 <html>
 <head>
     <title>Room List</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>All Rooms</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<a href="${pageContext.request.contextPath}/admin/room/add">
-    Add New Room
-</a>
+<div class="container">
 
-<br><br>
+    <div class="card">
+        <h1>All Rooms</h1>
+        <p>Manage all rooms, room status, pricing and availability.</p>
 
-<table border="1">
-
-<tr>
-    <th>ID</th>
-    <th>Room Number</th>
-    <th>Room Type</th>
-    <th>Price</th>
-    <th>Capacity</th>
-    <th>Status</th>
-    <th>Actions</th>
-</tr>
-
-<c:forEach items="${rooms}" var="room">
-
-<tr>
-
-    <td>${room.roomId}</td>
-    <td>${room.roomNumber}</td>
-    <td>${room.roomType}</td>
-    <td>${room.pricePerDay}</td>
-    <td>${room.capacity}</td>
-    <td>${room.status}</td>
-
-    <td>
-
-        <a href="${pageContext.request.contextPath}/admin/room/edit?id=${room.roomId}">
-            Edit
+        <a class="btn"
+           href="${pageContext.request.contextPath}/spring/admin/room/add">
+            Add New Room
         </a>
+    </div>
 
-        |
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Room Number</th>
+            <th>Room Type</th>
+            <th>Price</th>
+            <th>Capacity</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
 
-        <a href="${pageContext.request.contextPath}/admin/room/delete?id=${room.roomId}"
-           onclick="return confirm('Delete this room?');">
-            Delete
-        </a>
+        <c:forEach items="${rooms}" var="room">
+            <tr>
+                <td>${room.roomId}</td>
+                <td>${room.roomNumber}</td>
+                <td>${room.roomType}</td>
+                <td>₹ ${room.pricePerDay}</td>
+                <td>${room.capacity}</td>
+                <td>${room.status}</td>
 
-    </td>
+                <td>
+                    <a class="btn btn-secondary"
+                       href="${pageContext.request.contextPath}/spring/admin/room/edit?id=${room.roomId}">
+                        Edit
+                    </a>
 
-</tr>
+                    <a class="btn btn-danger"
+                       href="${pageContext.request.contextPath}/spring/admin/room/delete?id=${room.roomId}"
+                       onclick="return confirm('Delete this room?');">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        </c:forEach>
+    </table>
 
-</c:forEach>
+    <br>
 
-</table>
+    <a class="btn btn-secondary"
+       href="${pageContext.request.contextPath}/spring/admin/dashboard">
+        Back To Dashboard
+    </a>
 
-<br><br>
-
-<a href="${pageContext.request.contextPath}/admin/dashboard">
-    Back To Dashboard
-</a>
+</div>
 
 </body>
 </html>

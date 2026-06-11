@@ -3,39 +3,71 @@
 <html>
 <head>
     <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Admin Dashboard</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<h3>
-Welcome :
-${sessionScope.loggedInUser.fullName}
-</h3>
+<div class="container">
 
-<hr>
+    <div class="card">
 
-<a href="${pageContext.request.contextPath}/admin/room/add">
-    Add Room
-</a>
+        <h1>Admin Dashboard</h1>
 
-<br><br>
+        <p>
+            Welcome,
+            <strong>${sessionScope.loggedInUser.fullName}</strong>
+        </p>
 
-<a href="${pageContext.request.contextPath}/admin/rooms">
-    View Rooms
-</a>
+    </div>
 
-<br><br>
+    <div class="grid">
 
-<a href="${pageContext.request.contextPath}/admin/reports">
-    View Reports
-</a>
+        <div class="card">
+            <h2>Add Room</h2>
+            <p>Create a new hotel room with price, capacity and status.</p>
 
-<br><br>
+            <a class="btn"
+               href="${pageContext.request.contextPath}/spring/admin/room/add">
+                Add Room
+            </a>
+        </div>
 
-<a href="${pageContext.request.contextPath}/logout">
-    Logout
-</a>
+        <div class="card">
+            <h2>View Rooms</h2>
+            <p>View, edit, activate or deactivate hotel rooms.</p>
+
+            <a class="btn btn-secondary"
+               href="${pageContext.request.contextPath}/spring/admin/rooms">
+                View Rooms
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Reports</h2>
+            <p>Check total rooms, bookings, customers and paid revenue.</p>
+
+            <a class="btn btn-success"
+               href="${pageContext.request.contextPath}/spring/admin/reports">
+                View Reports
+            </a>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a class="btn btn-danger"
+       href="${pageContext.request.contextPath}/spring/logout">
+        Logout
+    </a>
+
+</div>
 
 </body>
 </html>

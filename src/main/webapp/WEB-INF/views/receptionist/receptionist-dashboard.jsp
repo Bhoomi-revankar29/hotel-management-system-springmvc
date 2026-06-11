@@ -3,45 +3,81 @@
 <html>
 <head>
     <title>Receptionist Dashboard</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Receptionist Dashboard</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<h3>
-Welcome :
-${sessionScope.loggedInUser.fullName}
-</h3>
+<div class="container">
 
-<hr>
+    <div class="card">
 
-<a href="${pageContext.request.contextPath}/receptionist/customers">
-    View Customers
-</a>
+        <h1>Receptionist Dashboard</h1>
 
-<br><br>
+        <p>
+            Welcome,
+            <strong>${sessionScope.loggedInUser.fullName}</strong>
+        </p>
 
-<a href="${pageContext.request.contextPath}/receptionist/available-rooms">
-    Available Rooms
-</a>
+    </div>
 
-<br><br>
+    <div class="grid">
 
-<a href="${pageContext.request.contextPath}/receptionist/bookings">
-    View All Bookings
-</a>
+        <div class="card">
+            <h2>Customers</h2>
+            <p>View registered hotel customers and their details.</p>
 
-<br><br>
+            <a class="btn"
+               href="${pageContext.request.contextPath}/spring/receptionist/customers">
+                View Customers
+            </a>
+        </div>
 
-<a href="${pageContext.request.contextPath}/receptionist/payments">
-    View Payments
-</a>
+        <div class="card">
+            <h2>Available Rooms</h2>
+            <p>Check rooms currently available for booking.</p>
 
-<br><br>
+            <a class="btn btn-secondary"
+               href="${pageContext.request.contextPath}/spring/receptionist/available-rooms">
+                Available Rooms
+            </a>
+        </div>
 
-<a href="${pageContext.request.contextPath}/logout">
-    Logout
-</a>
+        <div class="card">
+            <h2>Bookings</h2>
+            <p>Manage bookings, check-in and check-out operations.</p>
+
+            <a class="btn btn-success"
+               href="${pageContext.request.contextPath}/spring/receptionist/bookings">
+                View Bookings
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Payments</h2>
+            <p>View generated bills and accept pending payments.</p>
+
+            <a class="btn btn-secondary"
+               href="${pageContext.request.contextPath}/spring/receptionist/payments">
+                View Payments
+            </a>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a class="btn btn-danger"
+       href="${pageContext.request.contextPath}/spring/logout">
+        Logout
+    </a>
+
+</div>
 
 </body>
 </html>

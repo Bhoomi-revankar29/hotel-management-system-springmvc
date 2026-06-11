@@ -3,71 +3,90 @@
 <html>
 <head>
     <title>Edit Room</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Edit Room</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<form method="post">
+<div class="container">
 
-    <input type="hidden"
-           name="roomId"
-           value="${room.roomId}">
+    <div class="card form-box">
 
-    <br>
+        <h1>Edit Room</h1>
 
-    Room Number:
+        <form method="post"
+              action="${pageContext.request.contextPath}/spring/admin/room/edit">
 
-    <input type="text"
-           name="roomNumber"
-           value="${room.roomNumber}">
+            <input type="hidden"
+                   name="roomId"
+                   value="${room.roomId}">
 
-    <br><br>
+            <label>Room Number</label>
+            <input type="text"
+                   name="roomNumber"
+                   value="${room.roomNumber}"
+                   required
+                   minlength="2">
 
-    Room Type:
+            <label>Room Type</label>
+            <select name="roomType" required>
+                <option value="${room.roomType}">
+                    Current: ${room.roomType}
+                </option>
+                <option value="STANDARD">Standard</option>
+                <option value="DELUXE">Deluxe</option>
+                <option value="SUITE">Suite</option>
+            </select>
 
-    <input type="text"
-           name="roomType"
-           value="${room.roomType}">
+            <label>Price Per Day</label>
+            <input type="number"
+                   step="0.01"
+                   min="1"
+                   name="price"
+                   value="${room.pricePerDay}"
+                   required>
 
-    <br><br>
+            <label>Capacity</label>
+            <input type="number"
+                   name="capacity"
+                   min="1"
+                   max="10"
+                   value="${room.capacity}"
+                   required>
 
-    Price:
+            <label>Status</label>
+            <select name="status" required>
+                <option value="${room.status}">
+                    Current: ${room.status}
+                </option>
+                <option value="AVAILABLE">Available</option>
+                <option value="MAINTENANCE">Maintenance</option>
+                <option value="BOOKED">Booked</option>
+                <option value="INACTIVE">Inactive</option>
+            </select>
 
-    <input type="number"
-           step="0.01"
-           name="price"
-           value="${room.pricePerDay}">
+            <button class="btn"
+                    type="submit">
+                Update Room
+            </button>
 
-    <br><br>
+        </form>
 
-    Capacity:
+        <br>
 
-    <input type="number"
-           name="capacity"
-           value="${room.capacity}">
+        <a class="btn btn-secondary"
+           href="${pageContext.request.contextPath}/spring/admin/rooms">
+            Back To Room List
+        </a>
 
-    <br><br>
+    </div>
 
-    Status:
-
-    <input type="text"
-           name="status"
-           value="${room.status}">
-
-    <br><br>
-
-    <button type="submit">
-        Update Room
-    </button>
-
-</form>
-
-<br><br>
-
-<a href="${pageContext.request.contextPath}/admin/rooms">
-    Back To Room List
-</a>
+</div>
 
 </body>
 </html>

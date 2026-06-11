@@ -1,15 +1,18 @@
 package com.hotelmanagement.service.impl;
 
-import com.hotelmanagement.repository.impl.ReportRepositoryImpl;
 import com.hotelmanagement.repository.interfaces.ReportRepository;
 import com.hotelmanagement.service.interfaces.ReportService;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 
+@Service
 public class ReportServiceImpl implements ReportService {
 
-    private final ReportRepository reportRepository =
-            new ReportRepositoryImpl();
+    @Autowired
+    private ReportRepository reportRepository;
 
     @Override
     public Long getTotalRooms() {

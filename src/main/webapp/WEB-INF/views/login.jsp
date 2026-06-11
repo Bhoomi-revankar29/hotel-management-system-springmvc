@@ -3,29 +3,65 @@
 <html>
 <head>
     <title>Login</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 
 <body>
 
-<h2>Login</h2>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<form action="login" method="post">
+<div class="container">
 
-    Email:
-    <input type="email" name="email">
+    <div class="card form-box">
 
-    <br><br>
+        <h2>Login</h2>
 
-    Password:
-    <input type="password" name="password">
+        <p class="error">
+            ${error}
+        </p>
 
-    <br><br>
+        <form action="${pageContext.request.contextPath}/spring/login"
+              method="post">
 
-    <button type="submit">
-        Login
-    </button>
+            <label>Email</label>
+            <input type="email"
+                   name="email"
+                   required
+                   placeholder="Enter email">
 
-</form>
+            <label>Password</label>
+            <input type="password"
+                   name="password"
+                   required
+                   minlength="3"
+                   placeholder="Enter password">
+
+            <button class="btn"
+                    type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="${pageContext.request.contextPath}/spring/register">
+            New customer? Register here
+        </a>
+
+        <br><br>
+
+        <a href="${pageContext.request.contextPath}/">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>

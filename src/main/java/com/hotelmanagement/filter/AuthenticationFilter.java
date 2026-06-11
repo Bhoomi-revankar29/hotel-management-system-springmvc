@@ -56,6 +56,7 @@ public class AuthenticationFilter implements Filter {
         boolean publicPage =
                 uri.endsWith("/")
                         || uri.contains("index.jsp")
+                        || uri.contains("/spring/")
                         || uri.endsWith("/login")
                         || uri.endsWith("/register")
                         || uri.contains("/assets/")

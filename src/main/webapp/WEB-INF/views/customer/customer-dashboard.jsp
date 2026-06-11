@@ -3,33 +3,61 @@
 <html>
 <head>
     <title>Customer Dashboard</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Customer Dashboard</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<h3>
-Welcome :
-${sessionScope.loggedInUser.fullName}
-</h3>
+<div class="container">
 
-<hr>
+    <div class="card">
 
-<a href="${pageContext.request.contextPath}/customer/rooms">
-    View Available Rooms
-</a>
+        <h1>Customer Dashboard</h1>
 
-<br><br>
+        <p>
+            Welcome,
+            <strong>${sessionScope.loggedInUser.fullName}</strong>
+        </p>
 
-<a href="${pageContext.request.contextPath}/customer/my-bookings">
-    My Bookings
-</a>
+    </div>
 
-<br><br>
+    <div class="grid">
 
-<a href="${pageContext.request.contextPath}/logout">
-    Logout
-</a>
+        <div class="card">
+            <h2>Available Rooms</h2>
+            <p>Browse available hotel rooms and make a booking.</p>
+
+            <a class="btn"
+               href="${pageContext.request.contextPath}/spring/customer/rooms">
+                View Rooms
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>My Bookings</h2>
+            <p>View your room bookings, check-in dates and booking status.</p>
+
+            <a class="btn btn-secondary"
+               href="${pageContext.request.contextPath}/spring/customer/my-bookings">
+                My Bookings
+            </a>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a class="btn btn-danger"
+       href="${pageContext.request.contextPath}/spring/logout">
+        Logout
+    </a>
+
+</div>
 
 </body>
 </html>

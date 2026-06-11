@@ -1,92 +1,56 @@
 package com.hotelmanagement.repository.impl;
 
-import com.hotelmanagement.config.JPAUtil;
 import com.hotelmanagement.model.Payment;
 import com.hotelmanagement.repository.interfaces.PaymentRepository;
 
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.PersistenceContext;
+
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-public class PaymentRepositoryImpl implements PaymentRepository {
+@Repository
+public class PaymentRepositoryImpl
+        implements PaymentRepository {
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Override
     public void save(Payment payment) {
-
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory().createEntityManager();
-
-        EntityTransaction tx = em.getTransaction();
-
-        try {
-            tx.begin();
-            em.persist(payment);
-            tx.commit();
-
-        } catch (Exception e) {
-            if (tx.isActive()) {
-                tx.rollback();
-            }
-            throw e;
-
-        } finally {
-            em.close();
-        }
+        entityManager.persist(payment);
     }
 
     @Override
     public List<Payment> findAll() {
-
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory().createEntityManager();
-
-        try {
-            return em.createQuery(
-                    "FROM Payment",
-                    Payment.class
-            ).getResultList();
-
-        } finally {
-            em.close();
-        }
+        return entityManager.createQuery(
+                "FROM Payment",
+                Payment.class
+        ).getResultList();
     }
 
     @Override
     public Payment findById(Long paymentId) {
+        return entityManager.find(
+                Payment.class,
+                paymentId);
+    }
 
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory().createEntityManager();
+    @Override
+    public Payment findByBookingId(Long bookingId) {
 
-        try {
-            return em.find(Payment.class, paymentId);
-
-        } finally {
-            em.close();
-        }
+        return entityManager.createQuery(
+                        "SELECT p FROM Payment p WHERE p.booking.bookingId = :bookingId",
+                        Payment.class)
+                .setParameter("bookingId", bookingId)
+                .getResultStream()
+                .findFirst()
+                .orElse(null);
     }
 
     @Override
     public void update(Payment payment) {
-
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory().createEntityManager();
-
-        EntityTransaction tx = em.getTransaction();
-
-        try {
-            tx.begin();
-            em.merge(payment);
-            tx.commit();
-
-        } catch (Exception e) {
-            if (tx.isActive()) {
-                tx.rollback();
-            }
-            throw e;
-
-        } finally {
-            em.close();
-        }
+        entityManager.merge(payment);
     }
 }

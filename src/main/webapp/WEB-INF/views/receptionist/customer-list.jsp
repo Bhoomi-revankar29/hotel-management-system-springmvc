@@ -1,53 +1,54 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<%@ taglib prefix="c"
-           uri="jakarta.tags.core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <html>
-
 <head>
     <title>Customers</title>
-</head>
 
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
+</head>
 <body>
 
-<h1>Customer List</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<table border="1">
+<div class="container">
 
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Phone</th>
-        <th>Role</th>
-    </tr>
+    <div class="card">
+        <h1>Customer List</h1>
+        <p>View all registered users and customer details.</p>
+    </div>
 
-    <c:forEach items="${users}" var="user">
-
+    <table>
         <tr>
-
-            <td>${user.userId}</td>
-
-            <td>${user.fullName}</td>
-
-            <td>${user.email}</td>
-
-            <td>${user.phone}</td>
-
-            <td>${user.role.roleName}</td>
-
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
         </tr>
 
-    </c:forEach>
+        <c:forEach items="${users}" var="user">
+            <tr>
+                <td>${user.userId}</td>
+                <td>${user.fullName}</td>
+                <td>${user.email}</td>
+                <td>${user.phone}</td>
+                <td>${user.role.roleName}</td>
+            </tr>
+        </c:forEach>
+    </table>
 
-</table>
+    <br>
 
-<br>
+    <a class="btn btn-secondary"
+       href="${pageContext.request.contextPath}/spring/receptionist/dashboard">
+        Back To Dashboard
+    </a>
 
-<a href="${pageContext.request.contextPath}/receptionist/dashboard">
-    Back
-</a>
+</div>
 
 </body>
-
 </html>

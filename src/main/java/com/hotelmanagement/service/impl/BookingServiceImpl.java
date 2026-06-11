@@ -2,34 +2,44 @@ package com.hotelmanagement.service.impl;
 
 import com.hotelmanagement.model.Booking;
 import com.hotelmanagement.model.Room;
-import com.hotelmanagement.repository.impl.BookingRepositoryImpl;
-import com.hotelmanagement.repository.impl.RoomRepositoryImpl;
 import com.hotelmanagement.repository.interfaces.BookingRepository;
 import com.hotelmanagement.repository.interfaces.RoomRepository;
 import com.hotelmanagement.service.interfaces.BookingService;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
-public class BookingServiceImpl implements BookingService {
+@Service
+@Transactional
+public class BookingServiceImpl
+        implements BookingService {
 
-    private final BookingRepository bookingRepository =
-            new BookingRepositoryImpl();
+    @Autowired
+    private BookingRepository bookingRepository;
 
-    private final RoomRepository roomRepository =
-            new RoomRepositoryImpl();
+    @Autowired
+    private RoomRepository roomRepository;
 
     @Override
     public void createBooking(Booking booking) {
+
         bookingRepository.save(booking);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Booking> getAllBookings() {
+
         return bookingRepository.findAll();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Booking> getBookingsByUserId(Long userId) {
+
         return bookingRepository.findByUserId(userId);
     }
 
@@ -45,7 +55,9 @@ public class BookingServiceImpl implements BookingService {
 
         booking.setBookingStatus("CHECKED_IN");
 
-        Room room = booking.getRoom();
+        Room room =
+                booking.getRoom();
+
         room.setStatus("BOOKED");
 
         bookingRepository.update(booking);
@@ -64,7 +76,9 @@ public class BookingServiceImpl implements BookingService {
 
         booking.setBookingStatus("CHECKED_OUT");
 
-        Room room = booking.getRoom();
+        Room room =
+                booking.getRoom();
+
         room.setStatus("AVAILABLE");
 
         bookingRepository.update(booking);

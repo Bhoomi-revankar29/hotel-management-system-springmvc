@@ -3,24 +3,39 @@
 <html>
 <head>
     <title>Hotel Management System</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Hotel Management System</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<hr>
+<div class="container">
 
-<h3>Welcome</h3>
+    <div class="card">
+        <h1>Welcome to Hotel Management System</h1>
 
-<a href="login">
-    Login
-</a>
+        <p>
+            Manage rooms, bookings, customers, receptionist operations and payments in one place.
+        </p>
 
-<br><br>
+        <br>
 
-<a href="register">
-    Register
-</a>
+        <a class="btn"
+           href="${pageContext.request.contextPath}/spring/login">
+            Login
+        </a>
+
+        <a class="btn btn-secondary"
+           href="${pageContext.request.contextPath}/spring/register">
+            Register
+        </a>
+    </div>
+
+</div>
 
 </body>
 </html>

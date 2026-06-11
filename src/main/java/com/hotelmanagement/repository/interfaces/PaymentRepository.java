@@ -12,5 +12,7 @@ public interface PaymentRepository {
 
     Payment findById(Long paymentId);
 
+    Payment findByBookingId(Long bookingId);
+
     void update(Payment payment);
 }

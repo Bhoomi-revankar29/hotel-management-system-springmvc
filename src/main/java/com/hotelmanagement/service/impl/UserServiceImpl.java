@@ -1,25 +1,32 @@
 package com.hotelmanagement.service.impl;
 
+import com.hotelmanagement.dto.LoginDTO;
 import com.hotelmanagement.dto.RegisterUserDTO;
 import com.hotelmanagement.model.Role;
 import com.hotelmanagement.model.User;
-import com.hotelmanagement.repository.impl.RoleRepositoryImpl;
-import com.hotelmanagement.repository.impl.UserRepositoryImpl;
 import com.hotelmanagement.repository.interfaces.RoleRepository;
 import com.hotelmanagement.repository.interfaces.UserRepository;
 import com.hotelmanagement.service.interfaces.UserService;
-import com.hotelmanagement.dto.LoginDTO;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
+
+@Service
+@Transactional
 public class UserServiceImpl
         implements UserService {
 
-    private final UserRepository userRepository =
-            new UserRepositoryImpl();
+    @Autowired
+    private UserRepository userRepository;
 
-    private final RoleRepository roleRepository =
-            new RoleRepositoryImpl();
+    @Autowired
+    private RoleRepository roleRepository;
 
     @Override
+    @Transactional(readOnly = true)
     public User login(LoginDTO dto) {
 
         User user =
@@ -43,11 +50,6 @@ public class UserServiceImpl
     }
 
     @Override
-    public List<User> getAllUsers() {
-
-        return userRepository.findAll();
-    }
-    @Override
     public void register(RegisterUserDTO dto) {
 
         User existingUser =
@@ -66,21 +68,19 @@ public class UserServiceImpl
 
         User user = new User();
 
-        user.setFullName(
-                dto.getFullName());
-
-        user.setEmail(
-                dto.getEmail());
-
-        user.setPassword(
-                dto.getPassword());
-
-        user.setPhone(
-                dto.getPhone());
-
-        user.setRole(
-                customerRole);
+        user.setFullName(dto.getFullName());
+        user.setEmail(dto.getEmail());
+        user.setPassword(dto.getPassword());
+        user.setPhone(dto.getPhone());
+        user.setRole(customerRole);
 
         userRepository.save(user);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<User> getAllUsers() {
+
+        return userRepository.findAll();
     }
 }

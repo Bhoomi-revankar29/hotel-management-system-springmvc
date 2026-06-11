@@ -3,8 +3,12 @@ package com.hotelmanagement.repository.impl;
 import com.hotelmanagement.config.JPAUtil;
 import com.hotelmanagement.model.Role;
 import com.hotelmanagement.repository.interfaces.RoleRepository;
+
 import jakarta.persistence.EntityManager;
 
+import org.springframework.stereotype.Repository;
+
+@Repository
 public class RoleRepositoryImpl
         implements RoleRepository {
 
@@ -18,7 +22,7 @@ public class RoleRepositoryImpl
         try {
 
             return em.createQuery(
-                            "SELECT r FROM Role r WHERE r.roleName=:name",
+                            "SELECT r FROM Role r WHERE r.roleName = :name",
                             Role.class)
                     .setParameter("name", roleName)
                     .getSingleResult();

@@ -3,63 +3,79 @@
 <html>
 <head>
     <title>Book Room</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h2>Book Room</h2>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<p style="color:red;">
-    ${error}
-</p>
+<div class="container">
 
-<h3>Room Details</h3>
+    <div class="card form-box">
 
-<p>
-    Room Number:
-    ${room.roomNumber}
-</p>
+        <h1>Book Room</h1>
 
-<p>
-    Room Type:
-    ${room.roomType}
-</p>
+        <p class="error">
+            ${error}
+        </p>
 
-<p>
-    Price Per Day:
-    ${room.pricePerDay}
-</p>
+        <div class="card">
+            <h3>Room Details</h3>
 
-<form method="post">
+            <p>
+                <strong>Room Number:</strong>
+                ${room.roomNumber}
+            </p>
 
-    <input type="hidden"
-           name="roomId"
-           value="${room.roomId}">
+            <p>
+                <strong>Room Type:</strong>
+                ${room.roomType}
+            </p>
 
-    Check-In Date:
-    <input type="date"
-           name="checkInDate"
-           required>
+            <p>
+                <strong>Price Per Day:</strong>
+                ₹ ${room.pricePerDay}
+            </p>
+        </div>
 
-    <br><br>
+        <form method="post"
+              action="${pageContext.request.contextPath}/spring/customer/book-room">
 
-    Check-Out Date:
-    <input type="date"
-           name="checkOutDate"
-           required>
+            <input type="hidden"
+                   name="roomId"
+                   value="${room.roomId}">
 
-    <br><br>
+            <label>Check-In Date</label>
+            <input type="date"
+                   name="checkInDate"
+                   required>
 
-    <button type="submit">
-        Confirm Booking
-    </button>
+            <label>Check-Out Date</label>
+            <input type="date"
+                   name="checkOutDate"
+                   required>
 
-</form>
+            <button class="btn"
+                    type="submit">
+                Confirm Booking
+            </button>
 
-<br>
+        </form>
 
-<a href="${pageContext.request.contextPath}/customer/rooms">
-    Back To Rooms
-</a>
+        <br>
+
+        <a class="btn btn-secondary"
+           href="${pageContext.request.contextPath}/spring/customer/rooms">
+            Back To Rooms
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>

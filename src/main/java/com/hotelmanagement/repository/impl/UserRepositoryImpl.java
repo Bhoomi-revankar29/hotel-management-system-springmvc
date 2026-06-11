@@ -1,90 +1,52 @@
 package com.hotelmanagement.repository.impl;
 
-import com.hotelmanagement.config.JPAUtil;
 import com.hotelmanagement.model.User;
 import com.hotelmanagement.repository.interfaces.UserRepository;
+
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+
+import org.springframework.stereotype.Repository;
+
 import java.util.List;
 
+@Repository
 public class UserRepositoryImpl
         implements UserRepository {
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Override
     public void save(User user) {
 
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory()
-                        .createEntityManager();
-
-        EntityTransaction tx =
-                em.getTransaction();
-
-        try {
-
-            tx.begin();
-
-            em.persist(user);
-
-            tx.commit();
-
-        } catch (Exception e) {
-
-            if (tx.isActive()) {
-                tx.rollback();
-            }
-
-            throw e;
-
-        } finally {
-
-            em.close();
-        }
+        entityManager.persist(user);
     }
-    @Override
-    public List<User> findAll() {
 
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory()
-                        .createEntityManager();
-
-        try {
-
-            return em.createQuery(
-                            "FROM User",
-                            User.class)
-                    .getResultList();
-
-        } finally {
-
-            em.close();
-        }
-    }
     @Override
     public User findByEmail(String email) {
 
-        EntityManager em =
-                JPAUtil.getEntityManagerFactory()
-                        .createEntityManager();
+        TypedQuery<User> query =
+                entityManager.createQuery(
+                        "SELECT u FROM User u WHERE u.email = :email",
+                        User.class);
 
-        try {
+        query.setParameter(
+                "email",
+                email);
 
-            TypedQuery<User> query =
-                    em.createQuery(
-                            "SELECT u FROM User u WHERE u.email=:email",
-                            User.class);
+        return query.getResultStream()
+                .findFirst()
+                .orElse(null);
+    }
 
-            query.setParameter("email", email);
+    @Override
+    public List<User> findAll() {
 
-            return query
-                    .getResultStream()
-                    .findFirst()
-                    .orElse(null);
-
-        } finally {
-
-            em.close();
-        }
+        return entityManager.createQuery(
+                        "FROM User",
+                        User.class)
+                .getResultList();
     }
 }

@@ -3,38 +3,54 @@
 <html>
 <head>
     <title>Generate Payment</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Generate Payment</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<form method="post">
+<div class="container">
 
-    <input type="hidden"
-           name="bookingId"
-           value="${bookingId}">
+    <div class="card form-box">
 
-    Payment Method:
+        <h1>Generate Payment</h1>
 
-    <select name="paymentMethod">
-        <option value="CASH">Cash</option>
-        <option value="CARD">Card</option>
-        <option value="UPI">UPI</option>
-    </select>
+        <form method="post"
+              action="${pageContext.request.contextPath}/spring/receptionist/payment/generate">
 
-    <br><br>
+            <input type="hidden"
+                   name="bookingId"
+                   value="${bookingId}">
 
-    <button type="submit">
-        Generate Payment
-    </button>
+            <label>Payment Method</label>
+            <select name="paymentMethod" required>
+                <option value="">Select Payment Method</option>
+                <option value="CASH">Cash</option>
+                <option value="CARD">Card</option>
+                <option value="UPI">UPI</option>
+            </select>
 
-</form>
+            <button class="btn btn-success"
+                    type="submit">
+                Generate Payment
+            </button>
 
-<br>
+        </form>
 
-<a href="${pageContext.request.contextPath}/receptionist/bookings">
-    Back To Bookings
-</a>
+        <br>
+
+        <a class="btn btn-secondary"
+           href="${pageContext.request.contextPath}/spring/receptionist/bookings">
+            Back To Bookings
+        </a>
+
+    </div>
+
+</div>
 
 </body>
 </html>

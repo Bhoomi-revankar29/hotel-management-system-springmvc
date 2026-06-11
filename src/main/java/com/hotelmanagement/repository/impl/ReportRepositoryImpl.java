@@ -5,8 +5,11 @@ import com.hotelmanagement.repository.interfaces.ReportRepository;
 
 import jakarta.persistence.EntityManager;
 
+import org.springframework.stereotype.Repository;
+
 import java.math.BigDecimal;
 
+@Repository
 public class ReportRepositoryImpl implements ReportRepository {
 
     @Override
@@ -104,14 +107,11 @@ public class ReportRepositoryImpl implements ReportRepository {
                 JPAUtil.getEntityManagerFactory().createEntityManager();
 
         try {
-            BigDecimal revenue =
-                    em.createQuery(
-                                    "SELECT COALESCE(SUM(p.amount), 0) FROM Payment p WHERE p.paymentStatus = :status",
-                                    BigDecimal.class)
-                            .setParameter("status", "PAID")
-                            .getSingleResult();
-
-            return revenue;
+            return em.createQuery(
+                            "SELECT COALESCE(SUM(p.amount), 0) FROM Payment p WHERE p.paymentStatus = :status",
+                            BigDecimal.class)
+                    .setParameter("status", "PAID")
+                    .getSingleResult();
 
         } finally {
             em.close();

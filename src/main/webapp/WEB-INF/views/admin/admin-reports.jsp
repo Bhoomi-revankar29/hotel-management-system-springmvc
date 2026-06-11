@@ -3,55 +3,65 @@
 <html>
 <head>
     <title>Admin Reports</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Admin Reports Dashboard</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<table border="1">
+<div class="container">
 
-    <tr>
-        <th>Report</th>
-        <th>Value</th>
-    </tr>
+    <div class="card">
+        <h1>Admin Reports Dashboard</h1>
+        <p>Overview of rooms, customers, bookings and paid revenue.</p>
+    </div>
 
-    <tr>
-        <td>Total Rooms</td>
-        <td>${totalRooms}</td>
-    </tr>
+    <div class="grid">
 
-    <tr>
-        <td>Available Rooms</td>
-        <td>${availableRooms}</td>
-    </tr>
+        <div class="stat-card">
+            <h3>Total Rooms</h3>
+            <h1>${totalRooms}</h1>
+        </div>
 
-    <tr>
-        <td>Booked Rooms</td>
-        <td>${bookedRooms}</td>
-    </tr>
+        <div class="stat-card">
+            <h3>Available Rooms</h3>
+            <h1>${availableRooms}</h1>
+        </div>
 
-    <tr>
-        <td>Total Customers</td>
-        <td>${totalCustomers}</td>
-    </tr>
+        <div class="stat-card">
+            <h3>Booked Rooms</h3>
+            <h1>${bookedRooms}</h1>
+        </div>
 
-    <tr>
-        <td>Total Bookings</td>
-        <td>${totalBookings}</td>
-    </tr>
+        <div class="stat-card">
+            <h3>Total Customers</h3>
+            <h1>${totalCustomers}</h1>
+        </div>
 
-    <tr>
-        <td>Total Paid Revenue</td>
-        <td>${totalPaidRevenue}</td>
-    </tr>
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <h1>${totalBookings}</h1>
+        </div>
 
-</table>
+        <div class="stat-card">
+            <h3>Total Paid Revenue</h3>
+            <h1>₹ ${totalPaidRevenue}</h1>
+        </div>
 
-<br><br>
+    </div>
 
-<a href="${pageContext.request.contextPath}/admin/dashboard">
-    Back To Dashboard
-</a>
+    <br>
+
+    <a class="btn btn-secondary"
+       href="${pageContext.request.contextPath}/spring/admin/dashboard">
+        Back To Dashboard
+    </a>
+
+</div>
 
 </body>
 </html>

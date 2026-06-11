@@ -5,57 +5,69 @@
 <html>
 <head>
     <title>Payments</title>
+
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
-<h1>Payments</h1>
+<div class="navbar">
+    Hotel Management System
+</div>
 
-<table border="1">
+<div class="container">
 
-    <tr>
-        <th>Payment ID</th>
-        <th>Booking ID</th>
-        <th>Customer</th>
-        <th>Room Number</th>
-        <th>Amount</th>
-        <th>Method</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
+    <div class="card">
+        <h1>Payments</h1>
+        <p>View generated bills and accept pending payments.</p>
+    </div>
 
-    <c:forEach items="${payments}" var="payment">
-
+    <table>
         <tr>
-            <td>${payment.paymentId}</td>
-            <td>${payment.booking.bookingId}</td>
-            <td>${payment.booking.user.fullName}</td>
-            <td>${payment.booking.room.roomNumber}</td>
-            <td>${payment.amount}</td>
-            <td>${payment.paymentMethod}</td>
-            <td>${payment.paymentStatus}</td>
-
-            <td>
-                <c:if test="${payment.paymentStatus eq 'PENDING'}">
-                    <a href="${pageContext.request.contextPath}/receptionist/payment/accept?id=${payment.paymentId}">
-                        Accept Payment
-                    </a>
-                </c:if>
-
-                <c:if test="${payment.paymentStatus eq 'PAID'}">
-                    Paid
-                </c:if>
-            </td>
+            <th>Payment ID</th>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Room Number</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+            <th>Action</th>
         </tr>
 
-    </c:forEach>
+        <c:forEach items="${payments}" var="payment">
+            <tr>
+                <td>${payment.paymentId}</td>
+                <td>${payment.booking.bookingId}</td>
+                <td>${payment.booking.user.fullName}</td>
+                <td>${payment.booking.room.roomNumber}</td>
+                <td>₹ ${payment.amount}</td>
+                <td>${payment.paymentMethod}</td>
+                <td>${payment.paymentStatus}</td>
 
-</table>
+                <td>
+                    <c:if test="${payment.paymentStatus eq 'PENDING'}">
+                        <a class="btn btn-success"
+                           href="${pageContext.request.contextPath}/spring/receptionist/payment/accept?id=${payment.paymentId}">
+                            Accept Payment
+                        </a>
+                    </c:if>
 
-<br><br>
+                    <c:if test="${payment.paymentStatus eq 'PAID'}">
+                        <span class="success">Paid</span>
+                    </c:if>
+                </td>
+            </tr>
+        </c:forEach>
+    </table>
 
-<a href="${pageContext.request.contextPath}/receptionist/dashboard">
-    Back To Dashboard
-</a>
+    <br>
+
+    <a class="btn btn-secondary"
+       href="${pageContext.request.contextPath}/spring/receptionist/dashboard">
+        Back To Dashboard
+    </a>
+
+</div>
 
 </body>
 </html>
